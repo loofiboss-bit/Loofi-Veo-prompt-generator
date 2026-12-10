@@ -109,7 +109,7 @@ const VideoGenerationStudio: React.FC<VideoGenerationStudioProps> = ({
     return r === '1080p' || r === '720p' ? r : '1080p';
   });
 
-  const [veoModel, setVeoModel] = useState(initialSettings?.veoModel || 'fast');
+  const [veoModel, setVeoModel] = useState(initialSettings?.veoModel || 'lite');
   const [variationCount, setVariationCount] = useState<number>(1);
   const [activeTab, setActiveTab] = useState<'results' | 'queue'>('results');
   const [isApiKeyModalOpen, setIsApiKeyModalOpen] = useState(false);
@@ -170,7 +170,7 @@ const VideoGenerationStudio: React.FC<VideoGenerationStudioProps> = ({
       {
         aspectRatio,
         resolution: resolution as '1080p' | '720p',
-        veoModel: veoModel as 'fast' | 'quality',
+        veoModel: veoModel as 'fast' | 'quality' | 'lite',
         count: variationCount,
       },
       undefined, // No initial image for standard generation

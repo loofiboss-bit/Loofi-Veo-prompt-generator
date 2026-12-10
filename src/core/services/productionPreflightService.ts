@@ -337,12 +337,12 @@ class ProductionPreflightService {
           category: 'cost',
           severity: 'info',
           reason: 'This unconstrained 720p draft can use a lower-cost model.',
-          suggestion: 'Preview a switch to Veo 3.1 Fast; approval is still required.',
+          suggestion: 'Preview a switch to Veo 3.1 Lite; approval is still required.',
           patch: {
             target: 'shot-request',
             shotId: shot.id,
             field: 'modelId',
-            value: 'veo-3.1-fast',
+            value: 'veo-3.1-lite',
             previousValue: request.modelId,
           },
         });

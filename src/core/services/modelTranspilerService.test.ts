@@ -52,11 +52,19 @@ describe('shared Studio target profiles', () => {
   });
 
   it('resolves Flow capabilities per concrete model and mode', () => {
-    expect(getTargetProfiles('flow-veo')).toHaveLength(3);
-    expect(getProfileModes({ ...BASE, profileId: 'flow-veo-3.1-quality' })).not.toContain(
-      'ingredients',
+    // Only Veo 3.1 Lite is offered for Flow now; Fast and Quality are
+    // retired profiles that stay resolvable for stored artifacts.
+    expect(getTargetProfiles('flow-veo')).toHaveLength(1);
+    expect(getTargetProfiles('flow-veo')[0].profileId).toBe('flow-veo-3.1-lite');
+    expect(getTargetProfile('flow-veo', 'flow-veo-3.1-quality').lifecycle).toBe('retired');
+    expect(getTargetProfile('flow-veo', 'flow-veo-3.1-fast').lifecycle).toBe('retired');
+    expect(getTargetProfile('omni-flash', 'gemini-omni-1.1-flash').lifecycle).toBe('retired');
+    expect(() => transpilePrompt({ ...BASE, profileId: 'flow-veo-3.1-quality' })).toThrow(
+      'retired',
     );
-    expect(getProfileModes({ ...BASE, profileId: 'flow-veo-3.1-fast' })).not.toContain('extend');
+    expect(() =>
+      transpilePrompt({ ...BASE, target: 'omni-flash', profileId: 'gemini-omni-1.1-flash' }),
+    ).toThrow('retired');
     expect(getProfileModes(BASE)).toContain('extend');
     expect(getProfileDurations({ ...BASE, mode: 'ingredients' })).toEqual([8]);
     expect(getProfileDurations({ ...BASE, mode: 'text-to-video' })).toEqual([4, 6, 8]);

@@ -730,7 +730,7 @@ export const promptArtifactToProductionState = (input: VideoPromptArtifactInput)
   const base = toVideoPromptState(input);
   return {
     ...base,
-    veoModel: profile.profileId.includes('quality') ? 'quality' : 'fast',
+    veoModel: 'lite',
   };
 };
 

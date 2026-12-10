@@ -155,10 +155,11 @@ const normalizeDurationForProduction = (duration: number): VeoDuration => {
   return 8;
 };
 
-const resolveProductionModelId = (profile: TargetModelProfile): VeoModelId => {
-  if (profile.profileId.includes('quality')) return 'veo-3.1-quality';
-  if (profile.profileId.includes('lite')) return 'veo-3.1-lite';
-  return 'veo-3.1-fast';
+const resolveProductionModelId = (_profile: TargetModelProfile): VeoModelId => {
+  // Veo 3.1 Lite is the only Veo model still offered for production runs.
+  // (Pre-existing quirk, unchanged here: omni-flash targets also carry this
+  // Veo placeholder modelId; the Omni path is driven by executionMode/target.)
+  return 'veo-3.1-lite';
 };
 
 export function getStudioExecutionContract(

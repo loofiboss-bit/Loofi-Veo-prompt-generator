@@ -108,7 +108,7 @@ export const MODEL_PROFILES: ModelProfile[] = [
       targetModel: 'flow-veo',
       flowVeoOutputMode: 'flow-shot-card',
       model: 'gemini-3.8-flash',
-      veoModel: 'fast',
+      veoModel: 'lite',
       aspectRatio: '16:9',
     },
     recommendedAspectRatios: ['16:9', '9:16'],
@@ -118,7 +118,7 @@ export const MODEL_PROFILES: ModelProfile[] = [
   },
   {
     id: 'gemini-omni-direct',
-    label: 'Gemini Omni 1.1 Direct',
+    label: 'Gemini Omni 1.2 Direct',
     description:
       'Direct video generation, multi-shot editing, and first/last frame transitions with native audio.',
     targetModel: 'flow-veo',
@@ -132,7 +132,7 @@ export const MODEL_PROFILES: ModelProfile[] = [
       artStyle: 'cinematic',
     },
     recommendedAspectRatios: ['16:9', '9:16'],
-    maxDurationSeconds: 10,
+    maxDurationSeconds: 15,
     tags: ['omni', 'multimodal', 'video', 'editing'],
     fallbackChainId: 'video-generation-fast',
   },

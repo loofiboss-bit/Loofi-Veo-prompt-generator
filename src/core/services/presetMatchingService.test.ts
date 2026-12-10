@@ -209,7 +209,9 @@ describe('PresetMatchingService', () => {
       // At least verify all have valid model IDs
       for (const result of results) {
         expect(result.modelId).toBeTruthy();
-        expect(['veo-3.1-quality', 'veo-3.1-fast', 'flow-veo-creative']).toContain(result.modelId);
+        expect(['gemini-omni-1.2-flash', 'veo-3.1-lite', 'flow-veo-creative']).toContain(
+          result.modelId,
+        );
       }
     });
   });

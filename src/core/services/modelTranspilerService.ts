@@ -69,13 +69,14 @@ export const STUDIO_TARGET_PROFILES: TargetModelProfile[] = [
     modelCode: 'Veo 3.1 Fast',
     displayName: 'Google Flow / Veo 3.1 Fast',
     vendor: 'Google DeepMind',
+    lifecycle: 'retired',
     supportedModes: ALL_MODES.filter((mode) => mode !== 'extend'),
     durations: [4, 6, 8],
     audioPolicy: 'native',
     negativePolicy: 'supported',
     sourceUrl: 'https://support.google.com/flow/answer/16352836?hl=en',
     promptingGuidance:
-      'Use a clear subject, concrete action and optional camera, composition, light and audio. Ingredients require an 8-second clip. Extension is unavailable for this profile.',
+      'Veo 3.1 Fast is retired from new generation; use Veo 3.1 Lite instead. Preserve existing artifacts, but require an explicit active target before new generation.',
   }),
   profile({
     id: 'flow-veo',
@@ -83,13 +84,14 @@ export const STUDIO_TARGET_PROFILES: TargetModelProfile[] = [
     modelCode: 'Veo 3.1 Quality',
     displayName: 'Google Flow / Veo 3.1 Quality',
     vendor: 'Google DeepMind',
+    lifecycle: 'retired',
     supportedModes: [...TEXT_IMAGE, 'first-last-frames'],
     durations: [4, 6, 8],
     audioPolicy: 'native',
     negativePolicy: 'supported',
     sourceUrl: 'https://support.google.com/flow/answer/16352836?hl=en',
     promptingGuidance:
-      'Describe the scene, subject action, camera and light naturally, with relevant sound and exact requested dialogue. Ingredients and extension are unavailable for this profile.',
+      'Veo 3.1 Quality is retired from new generation; use Gemini Omni 1.2 Flash for quality-oriented work or Veo 3.1 Lite for Flow. Preserve existing artifacts, but require an explicit active target before new generation.',
   }),
   profile({
     id: 'omni-flash',
@@ -110,13 +112,13 @@ export const STUDIO_TARGET_PROFILES: TargetModelProfile[] = [
     modelCode: 'gemini-omni-1.1-flash',
     displayName: 'Gemini Omni 1.1 Flash',
     vendor: 'Google DeepMind',
-    lifecycle: 'legacy',
+    lifecycle: 'retired',
     supportedModes: ALL_MODES,
     durations: range(3, 10),
     audioPolicy: 'native',
     sourceUrl: 'https://ai.google.dev/gemini-api/docs/omni',
     promptingGuidance:
-      'Use natural conversational video direction. State the visible action, camera behavior and relevant synchronized sound. For frames or extension preserve the supplied anchors. Keep a simple idea simple; do not impose an unrequested film style or extra shots.',
+      'Gemini Omni 1.1 Flash is retired from new generation; use Gemini Omni 1.2 Flash instead. Preserve existing artifacts, but require an explicit active target before new generation.',
   }),
   profile({
     id: 'kling',
@@ -241,7 +243,9 @@ export const TARGET_MODEL_PROFILES = Object.fromEntries(
 
 type ProfileInput = Pick<VideoPromptArtifactInput, 'target' | 'profileId' | 'mode'>;
 export const getTargetProfiles = (target: UniversalVideoTarget): TargetModelProfile[] =>
-  STUDIO_TARGET_PROFILES.filter((item) => item.id === target);
+  // Retired profiles stay in the registry so stored artifacts remain readable,
+  // but they are never offered as choices for new prompts.
+  STUDIO_TARGET_PROFILES.filter((item) => item.id === target && item.lifecycle !== 'retired');
 export const getTargetProfile = (
   target: UniversalVideoTarget,
   profileId?: string,

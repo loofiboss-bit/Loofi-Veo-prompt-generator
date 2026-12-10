@@ -141,15 +141,15 @@ describe('ElectronBridgeAdapter', () => {
       testProviderConnection: vi.fn(),
       executeProvider: vi.fn(),
       executeInteraction: vi.fn().mockResolvedValue({
-        rawModelId: 'gemini-omni-1.1-flash',
+        rawModelId: 'gemini-omni-1.2-flash',
         interactionId: 'interaction-child',
       }),
     };
     const adapter = new ElectronBridgeAdapter('gemini-api', bridge);
-    expect(adapter.supports(model('gemini-omni-1.1-flash'))).toBe(true);
+    expect(adapter.supports(model('gemini-omni-1.2-flash'))).toBe(true);
     await adapter.execute({
       operation: 'video-edit',
-      model: model('gemini-omni-1.1-flash'),
+      model: model('gemini-omni-1.2-flash'),
       prompt: 'Slow the camera.',
       interactionId: 'interaction-parent',
       costContext: {
@@ -162,7 +162,7 @@ describe('ElectronBridgeAdapter', () => {
     expect(bridge.executeProvider).not.toHaveBeenCalled();
     expect(bridge.executeInteraction).toHaveBeenCalledWith(
       expect.objectContaining({
-        providerModelId: 'gemini-omni-1.1-flash',
+        providerModelId: 'gemini-omni-1.2-flash',
         interactionId: 'interaction-parent',
       }),
     );

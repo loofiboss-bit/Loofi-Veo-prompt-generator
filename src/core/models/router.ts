@@ -99,18 +99,16 @@ export const routeModel = (request: RouteRequest): ModelDecision => {
         (request.requestedResolution !== undefined && request.requestedResolution !== '720p'));
 
     if (requiresVeo) {
-      const requiresAdvancedVeo =
-        request.requiresFirstLastFrame || request.requiresExtension || request.requires4k;
       const primary = select(
-        request.mode === 'economy'
-          ? ['veo-3.1-lite', 'veo-3.1-fast', 'veo-3.1-quality']
-          : request.mode === 'quality' || requiresAdvancedVeo
-            ? ['veo-3.1-quality', 'veo-3.1-fast']
-            : ['veo-3.1-fast', 'veo-3.1-quality'],
+        // Veo 3.1 Lite is the only Veo model still offered; Fast and Quality
+        // are shut down (see catalog). Specialized controls Lite lacks
+        // (first/last frame, extension, 4k, reference images) now fail
+        // closed with the error below instead of routing to a retired tier.
+        ['veo-3.1-lite'],
         request,
       );
       const fallback = select(
-        ['veo-3.1-quality', 'veo-3.1-fast', 'veo-3.1-lite'].filter((id) => id !== primary?.id),
+        ['veo-3.1-lite'].filter((id) => id !== primary?.id),
         request,
       );
       if (!primary) {
@@ -129,12 +127,8 @@ export const routeModel = (request: RouteRequest): ModelDecision => {
     // Veo because the durable desktop job engine submits predictLongRunning jobs.
     const candidates =
       request.operation === 'video-edit'
-        ? ['gemini-omni-1.2-flash', 'gemini-omni-1.1-flash', 'gemini-omni-flash']
-        : request.mode === 'economy'
-          ? ['veo-3.1-lite', 'veo-3.1-fast', 'veo-3.1-quality']
-          : request.mode === 'quality'
-            ? ['veo-3.1-quality', 'veo-3.1-fast']
-            : ['veo-3.1-fast', 'veo-3.1-quality'];
+        ? ['gemini-omni-1.2-flash', 'gemini-omni-flash']
+        : ['veo-3.1-lite'];
     const model = select(candidates, request);
     if (!model) throw new Error('No priced general video model is currently available.');
     return {

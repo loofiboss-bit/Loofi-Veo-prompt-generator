@@ -24,7 +24,7 @@ export const PROJECT_TEMPLATES: ProjectTemplate[] = [
       ...INITIAL_STATE,
       aspectRatio: '16:9',
       artStyle: 'Cinematic',
-      veoModel: 'quality', // Prioritize quality over speed
+      veoModel: 'lite', // Veo 3.1 Lite is the only Veo tier still offered
       targetModel: 'flow-veo',
       flowVeoOutputMode: 'flow-scene-pack',
       lightingStyle: 'Low-key', // Dramatic lighting
@@ -43,7 +43,7 @@ export const PROJECT_TEMPLATES: ProjectTemplate[] = [
       aspectRatio: '16:9',
       artStyle: 'Abstract', // Good for visualizers
       visualEffect: 'Neon glow',
-      veoModel: 'fast', // Fast for syncing multiple clips
+      veoModel: 'lite', // Lite for syncing multiple clips
       audioMix: { voice: 0, ambient: 0, sfx: 0 }, // Music dominant
     },
     autoOpen: 'suno', // Open Suno Studio
@@ -61,7 +61,7 @@ export const PROJECT_TEMPLATES: ProjectTemplate[] = [
       optimizeFor8Seconds: true, // Shorter loops
       motionIntensity: 'High',
       includeOverlayText: true, // Captions usually needed
-      veoModel: 'fast',
+      veoModel: 'lite',
     },
     // No auto-open, goes to prompt builder for idea
   },

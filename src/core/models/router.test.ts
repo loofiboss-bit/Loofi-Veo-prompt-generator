@@ -2,31 +2,34 @@ import { describe, expect, it } from 'vitest';
 import { routeModel } from './router';
 
 describe('routeModel', () => {
-  it('uses Veo quality when a request requires first and last frames', () => {
-    const decision = routeModel({
-      operation: 'video',
-      provider: 'vertex-ai',
-      mode: 'smart',
-      requiresFirstLastFrame: true,
-    });
-    expect(decision.model.id).toBe('veo-3.1-quality');
-    expect(decision.fallback?.id).toBe('veo-3.1-fast');
+  it('fails closed when a request requires first and last frames', () => {
+    // Veo 3.1 Lite is the only Veo model still offered and it does not
+    // support first/last frames, so the request cannot be routed to Veo.
+    expect(() =>
+      routeModel({
+        operation: 'video',
+        provider: 'vertex-ai',
+        mode: 'smart',
+        requiresFirstLastFrame: true,
+      }),
+    ).toThrow('No available Veo model supports the requested specialized video controls.');
   });
 
-  it('does not route reference-image requests to Veo Lite', () => {
-    const decision = routeModel({
-      operation: 'video',
-      provider: 'vertex-ai',
-      mode: 'economy',
-      requiresReferenceImages: true,
-    });
-    expect(decision.model.id).toBe('veo-3.1-fast');
+  it('fails closed for reference-image requests Veo Lite cannot serve', () => {
+    expect(() =>
+      routeModel({
+        operation: 'video',
+        provider: 'vertex-ai',
+        mode: 'economy',
+        requiresReferenceImages: true,
+      }),
+    ).toThrow('No available Veo model supports the requested specialized video controls.');
   });
 
   it('uses Omni Flash only for conversational video revisions', () => {
     const decision = routeModel({ operation: 'video-edit', mode: 'smart', conversational: true });
     expect(decision.model.id).toBe('gemini-omni-1.2-flash');
-    expect(decision.fallback?.id).toBe('gemini-omni-1.1-flash');
+    expect(decision.fallback).toBeUndefined();
   });
 
   it('preserves explicitly selected active Vertex Veo routing', () => {
@@ -36,8 +39,8 @@ describe('routeModel', () => {
       mode: 'smart',
       requestedResolution: '720p',
     });
-    expect(decision.model.id).toBe('veo-3.1-fast');
-    expect(decision.fallback?.id).toBe('veo-3.1-quality');
+    expect(decision.model.id).toBe('veo-3.1-lite');
+    expect(decision.fallback).toBeUndefined();
     expect(decision.reason).toContain('durable video generation');
   });
 
@@ -45,7 +48,7 @@ describe('routeModel', () => {
     expect(
       routeModel({ operation: 'video', provider: 'vertex-ai', mode: 'smart', allowPreview: false })
         .model.id,
-    ).toBe('veo-3.1-fast');
+    ).toBe('veo-3.1-lite');
   });
 
   it('rejects shut-down Gemini Veo routes without silently switching providers', () => {

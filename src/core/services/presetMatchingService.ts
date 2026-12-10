@@ -1,17 +1,19 @@
 import type { PresetRecommendation } from '@core/types';
 
-// Model capability profiles
+// Model capability profiles. Only models still offered for new generation
+// are listed: quality-oriented prompts map to Gemini Omni 1.2 Flash and
+// speed-oriented prompts to Veo 3.1 Lite.
 const MODEL_PROFILES: Record<
   string,
   { displayName: string; strengths: string[]; maxComplexity: number }
 > = {
-  'veo-3.1-quality': {
-    displayName: 'Veo 3.1 (Quality)',
+  'gemini-omni-1.2-flash': {
+    displayName: 'Gemini Omni 1.2 Flash',
     strengths: ['cinematic', 'photorealistic', 'high-detail', 'complex-scenes'],
     maxComplexity: 1.0,
   },
-  'veo-3.1-fast': {
-    displayName: 'Veo 3.1 (Fast)',
+  'veo-3.1-lite': {
+    displayName: 'Veo 3.1 (Lite)',
     strengths: ['simple-scenes', 'quick-iteration', 'prototyping'],
     maxComplexity: 0.5,
   },
