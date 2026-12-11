@@ -440,12 +440,7 @@ class VideoGenerationService {
       settings: {
         aspectRatio: request.aspectRatio,
         resolution: request.resolution,
-        veoModel:
-          request.modelId === 'veo-3.1-quality'
-            ? 'quality'
-            : request.modelId === 'veo-3.1-lite'
-              ? 'lite'
-              : 'fast',
+        veoModel: 'lite',
         durationSeconds: request.durationSeconds,
       },
       request,
@@ -500,13 +495,9 @@ class VideoGenerationService {
     const batchGroupId = settings.takeGroupId || `take_group_${Date.now()}`;
     const store = useVideoStore.getState();
 
-    // Compute cost estimate for each video
-    const modelId =
-      settings.veoModel === 'quality'
-        ? 'veo-3.1-quality'
-        : settings.veoModel === 'lite'
-          ? 'veo-3.1-lite'
-          : 'veo-3.1-fast';
+    // Compute cost estimate for each video. Veo 3.1 Lite is the only Veo
+    // model still offered; stored 'quality'/'fast' settings price as Lite.
+    const modelId = 'veo-3.1-lite';
     const costEstimate = costTrackingService.estimateVideoGenerationCost(
       modelId,
       settings.durationSeconds,

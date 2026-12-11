@@ -50,7 +50,7 @@ describe('productionPreflightService', () => {
     expect(first.reproducibilityKey).toBe(second.reproducibilityKey);
     expect(first.recommendations[0].patch).toMatchObject({
       field: 'modelId',
-      value: 'veo-3.1-fast',
+      value: 'veo-3.1-lite',
     });
   });
 
@@ -77,7 +77,7 @@ describe('productionPreflightService', () => {
     const patch = productionPreflightService.analyze({ run: source, assets: [] }).recommendations[0]
       .patch!;
     const applied = productionPreflightService.applyPatch(source, patch);
-    expect(applied.shots[0].generationRequest.modelId).toBe('veo-3.1-fast');
+    expect(applied.shots[0].generationRequest.modelId).toBe('veo-3.1-lite');
     expect(
       productionPreflightService.undoPatch(applied, patch).shots[0].generationRequest.modelId,
     ).toBe('veo-3.1-quality');

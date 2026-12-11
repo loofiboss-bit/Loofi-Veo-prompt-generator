@@ -42,8 +42,9 @@ class DirectorPlanningService {
       shots: input.shots,
     });
     const createdAt = Date.now();
-    const modelId: VeoModelId =
-      input.promptState.veoModel === 'quality' ? 'veo-3.1-quality' : 'veo-3.1-fast';
+    // Veo 3.1 Lite is the only Veo model still offered; Flow/Veo production
+    // plans can no longer select Fast or Quality.
+    const modelId: VeoModelId = 'veo-3.1-lite';
     const resolution = ['720p', '1080p', '4k'].includes(input.promptState.resolution)
       ? (input.promptState.resolution as '720p' | '1080p' | '4k')
       : '720p';

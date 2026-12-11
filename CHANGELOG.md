@@ -13,6 +13,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **README & Branding Hero Banner**: Replaced the GitHub README hero banner (`2172 × 724` dark workstation artwork) and restructured `README.md` with an above-the-fold hero, `v23.0.0` screenshot showcase, prominent Fedora COPR installation, and collapsible technical contracts.
 
+### Removed
+
+- **Retired Veo 3.1 Fast, Veo 3.1 Quality, and Gemini Omni 1.1 Flash as selectable models**: Only **Veo 3.1 Lite** and **Gemini Omni 1.2 Flash** remain offered for new generation. Retired entries are kept in the catalog with `shut-down` lifecycle and recorded replacements (Fast → Lite, Quality → Omni 1.2 Flash, Omni 1.1 → Omni 1.2 Flash) so stored projects stay readable while new execution is blocked. Speed-oriented presets now map to Lite and quality-oriented presets to Omni 1.2 Flash; Veo requests needing first/last frame, extension, 4k, or reference images now fail closed instead of routing to a retired tier.
+
 ## [23.0.0] - 2026-11-20
 
 ### Added

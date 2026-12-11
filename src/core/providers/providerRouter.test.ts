@@ -44,27 +44,29 @@ describe('ProviderRouter', () => {
     const execute = vi
       .fn()
       .mockRejectedValueOnce(new ProviderExecutionError('model unavailable', 'model-unavailable'))
-      .mockResolvedValueOnce({ rawModelId: 'veo-3.1-generate-preview' });
+      .mockResolvedValueOnce({ rawModelId: 'gemini-3.8-flash' });
     const router = new ProviderRouter([makeAdapter(execute)]);
 
+    // Video no longer has a fallback model (Veo 3.1 Lite is the only Veo
+    // model still offered), so the fallback path is covered with a plan
+    // route: primary Gemini 4 Argon falls back to Gemini 3.8 Flash.
     await expect(
       router.execute(
-        { operation: 'video', provider: 'vertex-ai', mode: 'fast' },
+        { operation: 'plan', mode: 'quality' },
         {
-          operation: 'video',
-          prompt: 'Generate a shot.',
+          operation: 'plan',
+          prompt: 'Plan a shot.',
           costContext: {
-            approvedCeilingUsd: 4,
+            approvedCeilingUsd: 0.02,
             estimatedInputTokens: 1_000,
-            videoDurationSeconds: 8,
-            videoResolution: '720p',
+            estimatedOutputTokens: 500,
           },
         },
       ),
     ).resolves.toMatchObject({
-      selectedModelId: 'veo-3.1-quality',
+      selectedModelId: 'gemini-3.8-flash',
       fallbackReason: 'model-unavailable',
-      estimatedMaximumCostUsd: 3.2,
+      estimatedMaximumCostUsd: expect.closeTo(0.00525, 10),
     });
     expect(execute).toHaveBeenCalledTimes(2);
   });

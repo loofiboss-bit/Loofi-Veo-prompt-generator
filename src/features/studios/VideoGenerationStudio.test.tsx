@@ -80,7 +80,7 @@ describe('VideoGenerationStudio', () => {
         expect.objectContaining({
           aspectRatio: '16:9',
           resolution: '1080p',
-          veoModel: 'fast',
+          veoModel: 'lite', // Lite is the only Veo tier still offered
           count: 1,
         }),
         undefined,

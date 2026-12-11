@@ -91,7 +91,9 @@ export interface PromptState {
   targetModel: VideoTarget;
   flowVeoOutputMode?: FlowVeoOutputMode;
   sunoExportMode?: SunoExportMode;
-  veoModel: 'fast' | 'quality';
+  // 'lite' is the only Veo tier still offered for new generation; 'fast' and
+  // 'quality' remain so stored projects stay readable.
+  veoModel: 'fast' | 'quality' | 'lite';
   spatialMotions: Record<string, string>;
   spatialCamera?: SpatialCameraRig;
 }

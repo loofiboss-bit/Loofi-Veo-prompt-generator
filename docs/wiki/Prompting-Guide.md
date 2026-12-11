@@ -45,7 +45,7 @@ Runway Gen-4.5 prioritizes positive, action-first descriptions and explicit moti
 
 ## 4. Gemini Omni 1.2 Flash
 
-Gemini Omni 1.2 Flash supports natural multi-turn video direction, frame/reference continuity, 3–15s clips, and synchronized native audio (with `gemini-omni-1.1-flash` compatibility for existing iterations). Note: reference video uploads may be restricted in the EEA, Switzerland, and the UK; text-to-video turns remain available.
+Gemini Omni 1.2 Flash supports natural multi-turn video direction, frame/reference continuity, 3–15s clips, and synchronized native audio. Existing iteration history remains readable. Note: reference video uploads may be restricted in the EEA, Switzerland, and the UK; text-to-video turns remain available.
 
 _(Historical OpenAI Sora artifacts remain readable in existing projects and exports only; Sora is retired and unavailable for new packs.)_
 

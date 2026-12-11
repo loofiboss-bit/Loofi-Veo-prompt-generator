@@ -49,6 +49,16 @@ describe('MODEL_CATALOG', () => {
   it('retains shut-down aliases for persisted metadata but rejects execution', () => {
     expect(getModel('gemini-omni-flash')?.lifecycle).toBe('shut-down');
     expect(() => resolveProviderModelId('gemini-omni-flash')).toThrow('shut down');
+    // Veo 3.1 Fast/Quality and Omni Flash 1.1 were retired from new generation;
+    // entries stay so stored projects remain readable, with replacements recorded.
+    expect(getModel('veo-3.1-fast')?.lifecycle).toBe('shut-down');
+    expect(getModel('veo-3.1-fast')?.replacementModelId).toBe('veo-3.1-lite');
+    expect(getModel('veo-3.1-quality')?.lifecycle).toBe('shut-down');
+    expect(getModel('veo-3.1-quality')?.replacementModelId).toBe('gemini-omni-1.2-flash');
+    expect(getModel('gemini-omni-1.1-flash')?.lifecycle).toBe('shut-down');
+    expect(getModel('gemini-omni-1.1-flash')?.replacementModelId).toBe('gemini-omni-1.2-flash');
+    expect(() => resolveProviderModelId('veo-3.1-quality')).toThrow('shut down');
+    expect(() => resolveProviderModelId('gemini-omni-1.1-flash')).toThrow('shut down');
   });
 
   it('assigns every executable model a unique lifecycle entry', () => {
@@ -105,7 +115,7 @@ describe('MODEL_CATALOG', () => {
     expect(MODEL_CATALOG.find((model) => model.id === 'gemini-nano-banana-2.1')?.lifecycle).toBe(
       'stable',
     );
-    expect(MODEL_CATALOG.find((model) => model.id === 'gemini-omni-1.1-flash')?.lifecycle).toBe(
+    expect(MODEL_CATALOG.find((model) => model.id === 'gemini-omni-1.2-flash')?.lifecycle).toBe(
       'stable',
     );
     expect(MODEL_CATALOG.find((model) => model.id === 'nano-banana-pro')?.lifecycle).toBe('stable');
@@ -148,7 +158,7 @@ describe('MODEL_CATALOG', () => {
     expect(resolveCanonicalModelId('veo-3.1-lite-generate-preview')).toBe('veo-3.1-lite');
   });
 
-  it('retains preview identities for saved projects but blocks their Gemini execution only', () => {
+  it('retains shut-down Veo identities for saved projects but blocks all execution', () => {
     expect(getProviderBinding('veo-3.1-fast', 'gemini-api')).toMatchObject({
       lifecycle: 'shut-down',
       sunsetDate: '2026-10-22',
@@ -157,7 +167,8 @@ describe('MODEL_CATALOG', () => {
     expect(() => resolveProviderModelId('veo-3.1-fast-generate-preview', 'gemini-api')).toThrow(
       'shut down',
     );
-    expect(resolveProviderModelId('veo-3.1-fast', 'vertex-ai')).toBe('veo-3.1-fast-generate-001');
+    // The entry itself is shut down, so the Vertex GA binding no longer resolves either.
+    expect(() => resolveProviderModelId('veo-3.1-fast', 'vertex-ai')).toThrow('shut down');
   });
 
   it('preserves unknown IDs for project migration diagnostics', () => {

@@ -98,7 +98,7 @@ export const INITIAL_STATE: PromptState = {
   targetModel: 'flow-veo',
   flowVeoOutputMode: 'flow-scene-pack',
   sunoExportMode: 'custom-mode-prompt',
-  veoModel: 'fast',
+  veoModel: 'lite',
   spatialMotions: {},
 };
 
@@ -134,8 +134,14 @@ export const getModelOptions = (lang: Language): SelectOption[] => {
 
 export const getVeoModelOptions = (lang: Language): SelectOption[] => {
   void lang;
+  // Shut-down models are kept in the catalog for stored projects but are
+  // never offered as choices for new generation.
   return MODEL_CATALOG.filter(
-    (model) => model.id.startsWith('veo-') && model.capabilities.operations.includes('video'),
+    (model) =>
+      model.id.startsWith('veo-') &&
+      model.capabilities.operations.includes('video') &&
+      model.lifecycle !== 'shut-down' &&
+      model.lifecycle !== 'deprecated',
   ).map((model) => ({ value: model.id.replace('veo-3.1-', ''), label: model.displayName }));
 };
 

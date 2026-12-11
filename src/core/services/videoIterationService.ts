@@ -43,7 +43,7 @@ export class VideoIterationService {
   }
 
   /**
-   * Validate and enforce model boundary constraints for Gemini Omni 1.2 Flash (with 1.1 alias support).
+   * Validate and enforce model boundary constraints for Gemini Omni 1.2 Flash.
    */
   validateSettings(settings?: Partial<VideoIterationSettings>): VideoIterationSettings {
     const mode = settings?.mode ?? DEFAULT_SETTINGS.mode ?? 'edit';
@@ -51,16 +51,12 @@ export class VideoIterationService {
       throw new Error(`Unsupported iteration mode: ${mode}. Choose edit or extend.`);
     }
 
-    const modelId =
-      settings?.modelId === 'gemini-omni-1.1-flash'
-        ? 'gemini-omni-1.1-flash'
-        : 'gemini-omni-1.2-flash';
+    // Omni 1.1 Flash is retired; all iterations run on Omni 1.2 Flash.
+    const modelId = 'gemini-omni-1.2-flash';
 
     const duration = settings?.durationSeconds ?? DEFAULT_SETTINGS.durationSeconds;
     const allowedDurations =
-      mode === 'extend' || modelId === 'gemini-omni-1.1-flash'
-        ? SUPPORTED_EXTEND_DURATIONS
-        : SUPPORTED_EDIT_DURATIONS;
+      mode === 'extend' ? SUPPORTED_EXTEND_DURATIONS : SUPPORTED_EDIT_DURATIONS;
 
     if (!allowedDurations.includes(duration)) {
       const maxSec = allowedDurations[allowedDurations.length - 1];
@@ -106,7 +102,7 @@ export class VideoIterationService {
   } {
     const valid = this.validateSettings(settings);
     const estimatedInputTokens = Math.max(1000, Math.ceil((promptLength + inputCharacters) / 3));
-    const model = getModel(valid.modelId) ?? getModel('gemini-omni-1.1-flash');
+    const model = getModel(valid.modelId) ?? getModel('gemini-omni-1.2-flash');
     if (!model) {
       return {
         maximumChargeUsd: null,
@@ -419,7 +415,7 @@ export class VideoIterationService {
       let videoBytesBase64: string | null = null;
       let newInteractionId: string | undefined = undefined;
 
-      const model = getModel(settings.modelId) ?? getModel('gemini-omni-1.1-flash');
+      const model = getModel(settings.modelId) ?? getModel('gemini-omni-1.2-flash');
       if (!model) throw new Error(`Model ${settings.modelId} is not available in catalog.`);
 
       const modelPrompt = this.formatInstructionForModel(instruction, settings);

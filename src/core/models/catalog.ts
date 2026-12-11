@@ -739,7 +739,7 @@ const MODEL_CATALOG_DRAFT: readonly ModelCatalogDraft[] = [
       'gemini-omni-1.1-flash',
       'google-ai-interactions-v1beta',
     ),
-    lifecycle: 'stable',
+    lifecycle: 'shut-down',
     replacementModelId: 'gemini-omni-1.2-flash',
     minimumSdkVersion: '2.0.0',
     regionRestrictions: [],
@@ -828,7 +828,8 @@ const MODEL_CATALOG_DRAFT: readonly ModelCatalogDraft[] = [
     providerModelId: 'veo-3.1-generate-preview',
     apiSurface: 'google-ai-v1beta',
     providerBindings: googleBindings('veo-3.1-generate-preview', 'veo-3.1-generate-001'),
-    lifecycle: 'preview',
+    lifecycle: 'shut-down',
+    replacementModelId: 'gemini-omni-1.2-flash',
     minimumSdkVersion: '2.0.0',
     regionRestrictions: [],
     capabilities: {
@@ -860,7 +861,8 @@ const MODEL_CATALOG_DRAFT: readonly ModelCatalogDraft[] = [
     providerModelId: 'veo-3.1-fast-generate-preview',
     apiSurface: 'google-ai-v1beta',
     providerBindings: googleBindings('veo-3.1-fast-generate-preview', 'veo-3.1-fast-generate-001'),
-    lifecycle: 'preview',
+    lifecycle: 'shut-down',
+    replacementModelId: 'veo-3.1-lite',
     minimumSdkVersion: '2.0.0',
     regionRestrictions: [],
     capabilities: {
